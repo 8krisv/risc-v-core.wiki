@@ -49,8 +49,7 @@ risc-v-core/
 │   ├── MUX_4_1.v
 │   ├── REG_FILE.v
 │   ├── REG_NEG.v
-│   ├── REG_POS.v
-│   └── REG.v.bak
+│   └── REG_POS.v
 ├── simulation
 │   ├── CORE.do
 │   ├── ...
@@ -82,9 +81,8 @@ risc-v-core/
 ```
 
 
-# Core V0.0.1
 
-## Datapath
+# Datapath
 
 ## Main Control Unit (MCU)
 ## Arithmetic Logic Unit (ALU)
