@@ -1,0 +1,5 @@
+Welcome to the risc-v-core wiki!
+
+
+
+This wiki is intended to host the risc-v core for educational purpose for the digital systems courses at Universidad de los Andes. The whole project is under GNU license and anyone can copy, modify or distribute it.
