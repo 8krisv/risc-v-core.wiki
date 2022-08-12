@@ -1,5 +1,0 @@
-Welcome to the risc-v-core wiki!
-
-# Introduction
-
-This wiki is intended to host the risc-v core for educational purpose. The whole project is under GNU license and anyone can copy, modify or distribute it, currently the project is at version 0.01 and a new realease is under development, 
