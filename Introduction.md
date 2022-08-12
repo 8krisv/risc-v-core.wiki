@@ -1,1 +1,0 @@
-This wiki is intended to host the risc-v core for educational purpose 
