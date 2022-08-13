@@ -96,6 +96,7 @@ There are 6 folders in which the whole project is divided:
 
 # Datapath
 
+
 ## Main Control Unit (MCU)
 ## Arithmetic Logic Unit (ALU)
 ## Alu Control Unit (ACU)
