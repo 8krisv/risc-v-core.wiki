@@ -87,7 +87,7 @@ there are 6 folders in which the whole project is divided:
 
 * rtl: The folder contains the register-transfer level description of all the modules of the core in Verilog HDL, the main module is **CORE.V** and it contains the Verilog module instantiation of the rest of the core components such as ALU, Register File etc.
 
-* Simulation: This folder contain the ModelSim project for simulations, the file **CORE.do**
+* Simulation: This folder contain the ModelSim project for simulations, the file **CORE.do** define a series of commands that will run automatically when the it is executed in ModelSim console, this commands 
 
 
 # Datapath
