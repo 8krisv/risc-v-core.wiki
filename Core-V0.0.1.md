@@ -81,7 +81,7 @@ risc-v-core/
     └── fibonacci.asm
 ```
 
-there are 6 folders in which the whole project is divided:
+There are 6 folders in which the whole project is divided:
 * assembler: This folder contains the assembler source code for the rv32i instruction set, certain data structures such as linked lists and binary search trees are implemented from scratch. Try to figure out from the source code how the compiler works, Good luck!.
 
 * rtl: The folder contains the register-transfer level description of all the modules of the core in Verilog HDL, the main module is **CORE.V** and it contains the Verilog module instantiation of the rest of the core components such as ALU, Register File etc.
@@ -90,7 +90,7 @@ there are 6 folders in which the whole project is divided:
 
 * synthesis: This folder contain the quartus project for future synthesis in a FPGA of the core, the core can currently be synthesized by adapting an avalon memory-mapped master interface to read the data and instruction memories. However, this work is up to you.
 
-* testbench: This module contain the testbench code for the core in SystemVerilog, 
+* testbench: This module contain the testbench files for , the file **CORE_tb.sv** contain the testbench code  
 
 
 # Datapath
