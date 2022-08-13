@@ -90,8 +90,7 @@ There are 6 folders in which the whole project is divided:
 
 * synthesis: This folder contain the quartus project for future synthesis in a FPGA of the core, the core can currently be synthesized by adapting an avalon memory-mapped master interface to read the data and instruction memories. However, this work is up to you.
 
-* testbench: This module contain the testbench for the core in SystemVerilog, the file **CORE_tb.sv** contain the testbench code  
-
+* testbench: This module contain the testbench file **CORE_tb.sv** for the core simulation in ModelSim, this file must be modified replacing the executable path with the binary image path of your compiled assembly code.
 
 # Datapath
 
