@@ -96,6 +96,8 @@ There are 6 folders in which the whole project is divided:
 
 # Datapath
 
+![datapath_core](https://user-images.githubusercontent.com/47645091/184553036-4f219161-38ca-438d-9720-46e0903f9a5d.png)
+
 
 ## Main Control Unit (MCU)
 ## Arithmetic Logic Unit (ALU)
