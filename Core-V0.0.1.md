@@ -107,6 +107,7 @@ The black box diagram shows that the core has 6 inputs signals: Clk for clock si
 </p>
 
 
+During the valid/ready handshake, for a transfer data to happen, the two components need to "shake hands", i.e., the Transmitter needs to have "valid" data, and the Receiver needs to be "ready" to receive the data. Therefore, if the core wants to read an instruction from the instruction memory,  it asserts the signal _Instruction Memory Ready Output_ indicating to the instruction memory that it is ready to receive the data, this signal permanent asserted until instruction memory is able to process the request and asserts the signal _Instruction Memory Valid Input_ which tells the core that instruction memory has a valid data and it was transferred. A similar process occurs if the core want to read data from the data memory. On the other hand, for writing requests to the data memory the core assert the signal _Data Memory Valid Output_ wich tells the data memory that core has valid data to be written, this signals stays hight until data memory asserts the signal _Data Memory Ready Input_   indicating the core that has processed the request.
 
 # Datapath
 
