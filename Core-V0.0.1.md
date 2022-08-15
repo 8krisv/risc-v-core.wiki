@@ -97,6 +97,11 @@ There are 6 folders in which the whole project is divided:
 # Datapath
 
 ![datapath_core](https://user-images.githubusercontent.com/47645091/184553036-4f219161-38ca-438d-9720-46e0903f9a5d.png)
+> Core v0.0.1 simple datapath without pipeline
+
+![black_box_core](https://user-images.githubusercontent.com/47645091/184675416-b01424e7-f705-4aad-bd6e-3ecd612228c4.png)
+
+> Black box diagram Core v0.0.1 
 
 
 ## Main Control Unit (MCU)
