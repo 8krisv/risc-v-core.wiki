@@ -86,9 +86,9 @@ There are 6 folders in which the whole project is divided:
 
 * rtl: The folder contains the register-transfer level description of all the modules of the core in Verilog HDL, the main module is **CORE.V** and it contains the Verilog module instantiation of the rest of the core components such as ALU, Register File etc.
 
-* Simulation: This folder contain the ModelSim project for simulations, the file **CORE.do** define a series of commands that will run automatically when the it is executed in the ModelSim console, These commands set and configure for you various signals in the Modelsim Wave Window.
+* Simulation: This folder contain the ModelSim project for simulations, the file **CORE.do** define a series of commands that will run automatically when it is executed in the ModelSim console, These commands set and configure for you various signals in the Modelsim Wave Window.
 
-* synthesis: This folder contain the quartus project for future synthesis in a FPGA of the core, the core can currently be synthesized by adapting an avalon memory-mapped master interface to read the data and instruction memories. However, this work is up to you.
+* synthesis: This folder contain the quartus project for future synthesis in a FPGA of the core, the core can currently be synthesized by adapting an avalon memory-mapped master interface to read the data and instruction memories and thus be used as an IP component within an Avalon system. However, since this is an early release this work is up to you.
 
 * testbench: This folder contain the testbench file **CORE_tb.sv** for the core simulation in ModelSim, this file must be modified replacing the executable path parameter with the binary image path of your compiled assembly code.
 
@@ -100,6 +100,7 @@ There are 6 folders in which the whole project is divided:
 ![black_box_core](https://user-images.githubusercontent.com/47645091/184675416-b01424e7-f705-4aad-bd6e-3ecd612228c4.png)
 > Black box diagram Core v0.0.1 
 
+The black box diagram shows that the core has 6 inputs signals: Clk for clock signal, Reset which is an active low signal, Instruction Memory Read Data, Instruction Memory Valid Input, Data Memory Read Data, Data Memory Valid Input and Data Memory Ready Input. And 7 outputs: Instruction Memory Ready Output, Instruction Memory Adress, Data Memory Ready Output, Data Memory Valid Output, Data Memory Byteenable, Data Memory Adress, Data Memory Writedata. The core communicates with data and instruction memory using a simple valid/ready handshake, which is a common protocol for one componnent to transmit data to another componnent using the same clock signal. 
 
 
 
