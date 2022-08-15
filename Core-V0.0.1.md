@@ -126,6 +126,15 @@ Core v0.0.1 has a simple datapath without pipeline, for simplicity many signals 
 This module has inside  a sequential State Machine and a combinational circuit named decoder whose outputs depend on the current state of the State Machine. The state diagram of the sequential state machine is shown below
 
 
+<p align="center">
+<img src= "https://user-images.githubusercontent.com/47645091/184731867-a6556285-5810-467e-89a8-06b6896f9495.png">
+</p>
+
+When the core start by default the State machine is in the reset state, if the MCU_Reset signal is asserted it passes the Wait state since reset is active low, in the wait state the core attempts to read the instruction memory at the reset vector address which is by default 32'h0000_0000, this address can be configured when instantiated the core in the testbench file and is set during the reset state in the Program Counter (PC). The core remains in Wait state until instruction memory asserts the valid signal, then it goes into the fectch state, 
+
+
+
+
 
 ## Arithmetic Logic Unit (ALU)
 
