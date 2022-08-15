@@ -100,7 +100,9 @@ There are 6 folders in which the whole project is divided:
 ![black_box_core](https://user-images.githubusercontent.com/47645091/184675416-b01424e7-f705-4aad-bd6e-3ecd612228c4.png)
 > Black box diagram Core v0.0.1 
 
-The black box diagram shows that the core has 6 inputs signals: Clk for clock signal, Reset which is an active low signal, Instruction Memory Read Data, Instruction Memory Valid Input, Data Memory Read Data, Data Memory Valid Input and Data Memory Ready Input. And 7 outputs: Instruction Memory Ready Output, Instruction Memory Adress, Data Memory Ready Output, Data Memory Valid Output, Data Memory Byteenable, Data Memory Adress, Data Memory Writedata. The core communicates with data and instruction memory using a simple valid/ready handshake, which is a common protocol for one componnent to transmit data to another componnent using the same clock signal. 
+The black box diagram shows that the core has 6 inputs signals: Clk for clock signal, Reset which is an active low signal and is used to reset the core internal logic, Instruction Memory Read Data, Instruction Memory Valid Input, Data Memory Read Data, Data Memory Valid Input and Data Memory Ready Input. And 7 outputs signals: Instruction Memory Ready Output, Instruction Memory Adress, Data Memory Ready Output, Data Memory Valid Output, Data Memory Byteenable, Data Memory Adress, Data Memory Writedata. The core communicates with data and instruction memory using a simple valid/ready handshake, which is a common protocol for one componnent to transmit data to another componnent using the same clock signal. 
+
+
 
 
 
