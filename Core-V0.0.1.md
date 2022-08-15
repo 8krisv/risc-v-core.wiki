@@ -94,23 +94,36 @@ There are 6 folders in which the whole project is divided:
 
 * testcases: This folder is intended to hold various example programs for the core in assembly language.
 
-# Datapath
+
+# Black Box
 
 ![black_box_core](https://user-images.githubusercontent.com/47645091/184675416-b01424e7-f705-4aad-bd6e-3ecd612228c4.png)
 > Black box diagram Core v0.0.1 
 
+
+
+
+
+# Datapath
+
 ![datapath_core](https://user-images.githubusercontent.com/47645091/184553036-4f219161-38ca-438d-9720-46e0903f9a5d.png)
-> Core v0.0.1 simple datapath without pipeline
+> Core v0.0.1 Datapath
 
 
 
-Core v0.0.1 has a simple datapath without pipeline, for simplicity many signals were removed from the diagram such as clk signals and reset signals. The main components of the core are the main control unit (MCU), the immediate generation unit, the Arithmetic Logic Unit (ALU), the ALU Control Unit to tell ALU wich operation to do, Load-Store Unit for load and store operations (sw, sb, sh, lw, lb, lh..), a branch unit for all types of branch operations (beq, bne, blt ..) and a Jump Unit for jump operations (Jal, Jalr). Additioanlly, there are two register, the Program Counter (PC) for save the address of the current instruction that is being excecuted, and the Instruction Register (IR) for save the instruction itself. 
+Core v0.0.1 has a simple datapath without pipeline, for simplicity many signals were removed from the diagram such as clk signals and reset signals. The main components of the core are the main control unit (MCU), the Register file, the immediate generation unit, the Arithmetic Logic Unit (ALU), the ALU Control Unit to tell ALU wich operation to do, Load-Store Unit for load and store operations (sw, sb, sh, lw, lb, lh..), a branch unit for all types of branch operations (beq, bne, blt ..) and a Jump Unit for jump operations (Jal, Jalr). Additioanlly, there are two register, the Program Counter (PC) for save the address of the current instruction that is being excecuted, and the Instruction Register (IR) for save the instruction itself. 
+
 
 ## Main Control Unit (MCU)
 
-This module has inside  a sequential State Machine and a decoder whose outputs depend on the current state of the State Machine.
+This module has inside  a sequential State Machine and a combinational circuit named decoder whose outputs depend on the current state of the State Machine. The state diagram of the sequential state machine is shown below
+
 
 
 ## Arithmetic Logic Unit (ALU)
+
+
 ## Alu Control Unit (ACU)
+
+
 ## Register File
