@@ -109,7 +109,7 @@ The black box diagram shows that the core has 6 inputs signals: _Clk_ for clock 
 
 During the valid/ready handshake, for a transfer data to happen, the two components need to "shake hands", i.e., the Transmitter needs to have "valid" data, and the Receiver needs to be "ready" to receive the data. Therefore, if the core wants to read an instruction from the instruction memory,  it asserts the signal _Instruction Memory Ready Output_ indicating to the instruction memory that it is ready to receive the data, this signal permanent asserted until instruction memory is able to process the request and asserts the signal _Instruction Memory Valid Input_ which tells the core that instruction memory has a valid data and it was transferred. A similar process occurs if the core want to read data from the data memory. On the other hand, for writing requests to the data memory the core assert the signal _Data Memory Valid Output_ wich tells the data memory that core has valid data to be written, this signals stays hight until data memory asserts the signal _Data Memory Ready Input_   indicating the core that has processed the request.
 
-Finally, the signal _Data Memory Byteenable_ enables one or more specific byte lanes during a transfer 
+Finally, the signal _Data Memory Byteenable_ enables one or more specific byte lanes during a transfer, each bit in byteenable correspond to a byte in the signal _Data Memory Read Data_ or _Data Memory Write Data_, since these signals have an interface of 4-bytes width is only needed 4 bits for the _Data Memory Byteenable_ signal. E.g, if the core want to load a byte from the memory adress 0X00000004, then _Data Memory Byteenable_= 4'b0001 allowing only the least significant byte to be read. 
 
 # Datapath
 
