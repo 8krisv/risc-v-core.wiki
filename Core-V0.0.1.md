@@ -139,18 +139,19 @@ In the fetch state there are three possibilities, if the instruction is of Load 
 
 | State | Opcode | Not_Branch_Jump_Op | RegFile_Mux_OutBUS | RegFile_Write | AluOp_OutBUS | Bru_En | Alu_Select_Immediate_Mux | Lsu_En
 | -------------| ------------- | ------------- |------------- |------------- |------------- |------------- |------------- |------------- |
-| State_reset/ State_Wait/ State_Fetch  | 8'bxxxxxxxx |1'b0 | 2'b00| 1'b0| 2'b00| 1'b0| 1'b0|1'b0|
-| State_Wait_Valid/ State_Wait_Ready | 8'bxxxxxxxx |1'b0 | 2'b01| 1'b0| 2'b01| 1'b0| 1'b1|1'b1|
+| State_reset State_Wait State_Fetch  | 8'bxxxxxxxx |1'b0 | 2'b00| 1'b0| 2'b00| 1'b0| 1'b0|1'b0|
+| State_Wait_Valid State_Wait_Ready | 8'bxxxxxxxx |1'b0 | 2'b01| 1'b0| 2'b01| 1'b0| 1'b1|1'b1|
 | State_Exec | 8'b0?10111 |1'b0 | {~Opcode[5],1'b0}| 1'b1| 2'b11| 1'b0| 1'b1|1'b0|
 | State_Exec | 8'b110?111 |1'b1 | 2'b11| 1'b1| 2'b10| 1'b0| 1'b1|1'b0|
 | State_Exec | 8'b1100011 |1'b0 | 2'b00| 1'b0| 2'b00| 1'b1| 1'b0|1'b0|
 | State_Exec | 8'b0?00011 |1'b0 | 2'b01| ~Opcode[5]| 2'b01| 1'b0| 1'b1|1'b1|
 | State_Exec | 8'b0?10011 |1'b0 | 2'b00| 1'b1| 2'b00| 1'b0|~Opcode[5]|1'b0|
 
-## Arithmetic Logic Unit (ALU)
-
-
 ## Alu Control Unit (ACU)
 
-
-## Register File
+| AluOp | Type | Operation | 
+| -------------| ------------- | ------------- |
+| 2'b00 | R-TYPE, ADDI,SLTI,SLTIU,XORI,ORI,ANDI,SLLI,SRLI, SRAI | FUNCT7/FUNCT3 |
+| 2'b01 | LOAD/STORE | ADD|
+| 2'b10 |  JALR | BUFFER A | 
+| 2'b11 | LUI | BUFFER B | 
