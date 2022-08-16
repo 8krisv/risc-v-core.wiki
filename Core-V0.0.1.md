@@ -151,7 +151,7 @@ In the fetch state there are three possibilities, if the instruction is of Load 
 
 | AluOp | Type | Operation | 
 | -------------| ------------- | ------------- |
-| 2'b00 | R-TYPE, ADDI,SLTI,SLTIU,XORI,ORI,ANDI,SLLI,SRLI, SRAI | FUNCT7/FUNCT3 |
+| 2'b00 | R-TYPE, ADDI, SLTI, SLTIU, XORI, <br/> ORI, ANDI, SLLI, SRLI, SRAI | FUNCT7/FUNCT3/OPCODE |
 | 2'b01 | LOAD/STORE | ADD|
 | 2'b10 |  JALR | BUFFER A | 
 | 2'b11 | LUI | BUFFER B | 
