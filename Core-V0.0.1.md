@@ -102,8 +102,9 @@ There are 6 folders in which the whole project is divided:
 The black box diagram shows that the core has 6 inputs signals: _Clk_ for clock signal, _Reset_ which is an active low signal and is used to reset the core internal logic, _Instruction Memory Read Data,_ _Instruction Memory Valid Input_, _Data Memory Read Data_, _Data Memory Valid Input_ and _Data Memory Ready Input_. And 7 outputs signals: _Instruction Memory Ready Output_, _Instruction Memory Adress_, _Data Memory Ready Output_, _Data Memory Valid Output_, _Data Memory Byteenable_, _Data Memory Adress_, _Data Memory Writedata_. The core communicates with data and instruction memory using a simple valid/ready handshake, which is a common protocol for one componnent to transmit data to another componnent using the same clock signal. 
 
 <p align="center">
-<img src= "https://user-images.githubusercontent.com/47645091/184716164-f645a23a-5f76-4e60-9997-babde6031203.png">
+<img src= "https://user-images.githubusercontent.com/47645091/184934138-c607bc2e-bff0-4950-a95d-61bd272479fb.png">
 </p>
+
 
 
 During the valid/ready handshake, for a transfer data to happen, the two components need to "shake hands", i.e., the Transmitter needs to have "valid" data, and the Receiver needs to be "ready" to receive the data. Therefore, if the core wants to read an instruction from the instruction memory,  it asserts the signal _Instruction Memory Ready Output_ indicating to the instruction memory that it is ready to receive the data, this signal permanent asserted until instruction memory is able to process the request and asserts the signal _Instruction Memory Valid Input_ which tells the core that instruction memory has a valid data and it was transferred. A similar process occurs if the core want to read data from the data memory. On the other hand, for writing requests to the data memory the core assert the signal _Data Memory Valid Output_ wich tells the data memory that core has valid data to be written, this signals stays hight until data memory asserts the signal _Data Memory Ready Input_   indicating the core that has processed the request.
@@ -112,8 +113,9 @@ Finally, the signal _Data Memory Byteenable_ enables one or more specific byte l
 
 # Datapath
 
-![datapath_core](https://user-images.githubusercontent.com/47645091/184553036-4f219161-38ca-438d-9720-46e0903f9a5d.png)
+![datapath_core](https://user-images.githubusercontent.com/47645091/184934422-5250cdb5-9a9a-488c-8c3c-b5bc1f06dc51.png)
 > Core v0.0.1 Datapath
+
 
 
 
