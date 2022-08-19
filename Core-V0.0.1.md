@@ -173,4 +173,10 @@ The branch unit is responsible for executing all branch operations. This module 
 
 ##  Immediate Generation Unit 
 
+Since the immediate field is not distributed in the same fixed positions for all instruction types and in most cases its value is not continuously presented from a start bit position in the instruction, the immediate generation unit is a combinational circuit that extracts the immediate from the instruction according to the instruction type.
+
+![immediate](https://user-images.githubusercontent.com/47645091/185715037-47df4e6f-d432-446a-a98d-5a85816eb428.png)
+
+> Instruction fields for all instruction types
+
 As you can see, the datapath is very clear and simple, so at this point you should be able to figure out by yourself the function of the rest elements of the datapath, good luck!.
