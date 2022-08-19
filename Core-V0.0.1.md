@@ -161,3 +161,7 @@ The Alu Control Unit tells the ALU what operations to perform, one of its input 
 | 2'b01 | LOAD/STORE | ADD|
 | 2'b10 |  JALR | BUFFER A | 
 | 2'b11 | LUI | BUFFER B | 
+
+## Load-Store Unit (LSU)
+The main purpose of the LSU unit is to control Byteenable signal according to whether 1 byte, 2 bytes or 4 bytes are to be read or store from data memory. And to perform sign-extension for cases of load/store operations less than 4 bytes, unless the programmer does not want to extend the sign (lbu,lhu).
+
