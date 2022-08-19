@@ -165,3 +165,12 @@ The Alu Control Unit tells the ALU what operations to perform, one of its input 
 ## Load-Store Unit (LSU)
 The main purpose of the LSU unit is to control Byteenable signal according to whether 1 byte, 2 bytes or 4 bytes are to be read or store from data memory. And to perform sign-extension for cases of load/store operations less than 4 bytes, unless the programmer does not want to extend the sign (lbu,lhu).
 
+## Load-Store Unit (LSU)
+The main purpose of the LSU unit is to control Byteenable signal according to whether 1 byte, 2 bytes or 4 bytes are to be read or store from data memory. And to perform sign-extension for cases of load/store operations less than 4 bytes, unless the programmer does not want to extend the sign (lbu,lhu).
+
+##  Branch Unit (BRU)
+The branch unit is responsible for executing all branch operations, 
+
+##  Immediate Generation Unit 
+
+As you can see, the datapath is very clear and simple, so at this point you should be able to figure out by yourself the function of the rest elements of the datapath, good luck!.
