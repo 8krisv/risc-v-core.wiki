@@ -153,7 +153,7 @@ The table shown below have the output signals of the decoder depending of the cu
 
 ## Alu Control Unit (ACU)
 
-The Alu Control Unit tells the ALU what operations to perform, one of its input signals is AluOP which comes from the decoder. When AluOp is 2'b00 the instruction can be R-TYPE or ADDI, SLTI, SLTIU, XORI, ORI, ANDI, SLLI, SRLI,  and SRAI. Thus the ACU determines what operation should the ALU perform by looking at the FUNCT7,FUNCT3 or OPCODE field of the current instruction. On the other hand if AluOp is 2'b01 the instruction correspond to a Load or Store operation, therefore, the ACU tells ALU to perform and ADD operation. Finally, if AluOp is 2'b10 or 2'b11  
+The Alu Control Unit tells the ALU what operations to perform, one of its input signals is AluOP which comes from the decoder. When AluOp is 2'b00 the instruction can be R-TYPE or ADDI, SLTI, SLTIU, XORI, ORI, ANDI, SLLI, SRLI,  and SRAI. Thus the ACU determines what operation should the ALU perform by looking at the FUNCT7,FUNCT3 or OPCODE field of the current instruction. On the other hand if AluOp is 2'b01 the instruction correspond to a Load or Store operation, therefore, the ACU tells ALU to perform and ADD operation. Finally, if AluOp is 2'b10 or 2'b11 the instruction can be a Jalr or lui operation, thus the ACU tell ALU to buffer input A or buffer input B respectively. 
 
 | AluOp | Type | Operation | 
 | -------------| ------------- | ------------- |
