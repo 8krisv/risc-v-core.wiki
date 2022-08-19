@@ -137,6 +137,7 @@ This module has inside  a sequential State Machine and a combinational circuit n
 When the core start by default the State machine is in the reset state, if the MCU_Reset signal is asserted it passes the Wait state since reset is active low, in the wait state the core attempts to read the instruction memory at the reset vector address which is by default 32'h0000_0000, this address can be configured when instantiated the core in the testbench file and is set during the reset state in the Program Counter (PC). The core remains in Wait state until instruction memory asserts the valid signal, then it goes into the fectch state. 
 In the fetch state there are three possibilities, if the instruction is of Load type (Opcode = 8'b00000011), the next state should be Wait Valid, else,  if the function is of Store type (Opcode = 8'b01000011) the next state should be Wait Ready, the core remains in these states until the data memory asserts the valid signal or the ready signal respectively. Then it goes into Exec State, the State Machine jumps to this state directly if the instruction is not of Load type or Store type. In Exec State the instuction is Executed and the Program counter register (PC) is updated at the end of the clock Cycle, for Load type instructions the value loaded from data memory is written  to the Register file in the source register indicated by the the rd instruction field (instruction[11:7]) and the PC is updated, for Store type instructions only the PC registry is updated and  for other types of instructions the decoder determines what to do. After Exec State the state machine jumps directly into the Wait state and the cycle starts again.
 
+The table shown below have the output signals of the decoder depending of the current state of the sequential State Machine and the instruction opcode. There are others signals, such as reset and set signals for Registers (IR/PC), the reset signal for Register File and ready/valid signals for data memory and instruction memory communication that are handled directly by the sequential State Machine instead of the decoder. The idea of ​​the decoder was to make the code of the state machine simpler, since when it is in the excec state, it is necessary to validate the type of instruction according to the opcode to set the value of certain signals, which would make the state machine code a bit long. Therefore, a specific unit was created for this purpose. To learn more, study the files MCU.c which actually contains the sequential state machine and IDU.c which contains the decoder.
 
 | State | Opcode | Not_Branch_Jump_Op | RegFile_Mux_OutBUS | RegFile_Write | AluOp_OutBUS | Bru_En | Alu_Select_Immediate_Mux | Lsu_En
 | -------------| ------------- | ------------- |------------- |------------- |------------- |------------- |------------- |------------- |
@@ -147,6 +148,8 @@ In the fetch state there are three possibilities, if the instruction is of Load 
 | State_Exec | 8'b1100011 |1'b0 | 2'b00| 1'b0| 2'b00| 1'b1| 1'b0|1'b0|
 | State_Exec | 8'b0?00011 |1'b0 | 2'b01| ~Opcode[5]| 2'b01| 1'b0| 1'b1|1'b1|
 | State_Exec | 8'b0?10011 |1'b0 | 2'b00| 1'b1| 2'b00| 1'b0|~Opcode[5]|1'b0|
+
+> Decoder Outputs
 
 ## Alu Control Unit (ACU)
 
