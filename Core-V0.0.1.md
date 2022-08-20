@@ -173,10 +173,76 @@ The branch unit is responsible for executing all branch operations. This module 
 
 ##  Immediate Generation Unit 
 
-Since the immediate field is not distributed in the same fixed positions for all instruction types and in most cases its value is not continuously presented from a start bit position in the instruction, the immediate generation unit is a combinational circuit that extracts the immediate from the instruction according to the instruction type.
+Since the immediate field is not distributed in the same fixed positions for all instruction types and in most cases its value is not continuously presented from a start bit position in the instruction. The immediate generation unit is a combinational circuit that extracts the immediate from the instruction according to the instruction type.
 
 ![immediate](https://user-images.githubusercontent.com/47645091/185715037-47df4e6f-d432-446a-a98d-5a85816eb428.png)
 
 > Instruction fields for all instruction types
 
 As you can see, the datapath is very clear and simple, so at this point you should be able to figure out by yourself the function of the rest elements of the datapath, good luck!.
+
+# Assembly
+
+You can write your own programs and test them on the core. This is an example program in assembly that calculates the first 10 digits of the fibonacci sequence and stores them in the data memory  starting at address _0x00000000_. There is a special instruction at the end of the code named $stop, when our custom-made assembler reads this instruction it expands it to the instruction  addi x31 x0 -1 which stores the value -1 in register x31.  This value is used as a flag for modelsim to stop the simulation automatically, thus  it is recommended that if possible avoid using the x31 register since it is intended to store the value for stop the simulation. 
+
+```asm
+####################################
+# fibonacci sequence
+####################################
+
+addi x2 x0 0		#fib(n-2)
+addi x3 x0 1 		#fib(n-1)
+addi x4 x0 2		# i
+addi x7 x0 0x00000000	# temp variable
+addi x6 x0 10		# value of n
+addi x30 x0 0	        # memory adress
+
+sw x2 0(x30)
+addi x30 x30 4
+sw x3 0(x30)
+addi x30 x30 4
+
+
+jal x0 LOOP
+
+LOOP: 
+    beq x4 x6 EXIT
+    add x7 x2 x3 # n
+    addi x2 x3 0
+    addi x3 x7 0
+    addi x4 x4 1
+    sw x7 0(x30)
+    addi x30 x30 4
+    jal x0 LOOP
+    	
+EXIT: 
+$stop	# stop modelsim simulation (expand to addi x31 x0 -1)
+```
+
+# Compiling The Code
+
+There are two ways to compile code for core v0.0.1, the first one is by using the  RISC-V GNU cross-compiler and configure it to produce a bare-metal binary  for rv32i instruction set, it is important to specify when compiling that the output binary has to be bare-metal, otherwise you will have in the final binary additional instructions that the compiler adds in order to interact with the operative system. The second one is using our custom-made assembler writen from scratch provided in the /assembler folder
+
+```text
+0x00000000:	00000113	: addi x2 x0 0
+0x00000004:	00100193	: addi x3 x0 1
+0x00000008:	00200213	: addi x4 x0 2
+0x0000000c:	00000393	: addi x7 x0 0x00000000
+0x00000010:	00a00313	: addi x6 x0 10
+0x00000014:	00000f13	: addi x30 x0 0
+0x00000018:	002f2023	: sw x2 0(x30)
+0x0000001c:	004f0f13	: addi x30 x30 4
+0x00000020:	003f2023	: sw x3 0(x30)
+0x00000024:	004f0f13	: addi x30 x30 4
+0x00000028:	0040006f	: jal x0 0x0000002c
+0x0000002c:	02620063	: beq x4 x6 0x0000004c
+0x00000030:	003103b3	: add x7 x2 x3
+0x00000034:	00018113	: addi x2 x3 0
+0x00000038:	00038193	: addi x3 x7 0
+0x0000003c:	00120213	: addi x4 x4 1
+0x00000040:	007f2023	: sw x7 0(x30)
+0x00000044:	004f0f13	: addi x30 x30 4
+0x00000048:	fe5ff06f	: jal x0 0x0000002c
+0x0000004c:	fff00f93	: $stop 
+```
+# ModelSim Simulation
