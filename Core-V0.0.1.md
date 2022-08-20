@@ -221,7 +221,11 @@ $stop	# stop modelsim simulation (expand to addi x31 x0 -1)
 
 # Compiling The Code
 
-There are two ways to compile code for core v0.0.1, the first one is by using the  RISC-V GNU cross-compiler and configure it to produce a bare-metal binary  for rv32i instruction set, it is important to specify when compiling that the output binary has to be bare-metal, otherwise you will have in the final binary additional instructions that the compiler adds in order to interact with the operative system. The second one is using our custom-made assembler writen from scratch provided in the /assembler folder
+There are two ways to compile code for core v0.0.1, the first one is by using the  RISC-V GNU cross-compiler and configure it to produce a bare-metal binary  for rv32i instruction set, it is important to specify when compiling that the output binary has to be bare-metal, otherwise the compiler will add extra instructions that we don't want in our final binary. The second one is using our custom-made assembler provided in the /assembler folder. This tutorial will focus on compiling the code with the second one.
+
+
+The sintax to compile the code with our custom assembler is _../assembler/bin/asm  source_code_name  flags_ . There are two soported flags _-o_ to specify a name for the output binary, if not the default name will be _source_code_name.bin_ , and _-m_ to specify the assembler that generates  a plain text file that contain a representation of the output binary stored in the instruction memory. To compile the example code above that is in the /testcases folder, type in the terminal  _../assembler/bin/asm  fibonacci.asm -m_, then two output files will be generated, _fibonacci.bin_ which is the file that is loaded in the Modelsim simulation and fibonacci_mem.txt which contain a representation of the ouput binary stored in the instruction memory. The content of the file _fibonacci_mem.txt_  is shown below
+
 
 ```text
 0x00000000:	00000113	: addi x2 x0 0
@@ -245,4 +249,7 @@ There are two ways to compile code for core v0.0.1, the first one is by using th
 0x00000048:	fe5ff06f	: jal x0 0x0000002c
 0x0000004c:	fff00f93	: $stop 
 ```
+
+
+
 # ModelSim Simulation
