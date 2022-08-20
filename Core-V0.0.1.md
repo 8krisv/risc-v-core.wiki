@@ -256,7 +256,7 @@ To do the simulation you must first open the CORE_tb.sv file that contains the s
 
 ![vsim_command_terminal](https://user-images.githubusercontent.com/47645091/185767101-e5fa58ee-481d-4a48-82e8-87dbbaffcf5d.png)
 
-As you can see the simulation takes 242 clock cycles. You can analyze the signal values ​​in the Wave window and add other signals by yourself. To inspect the contents of the data memory expand the signal _/CORE_tb/data_mem/Ram_Array_  and you should see the first 10 numbers of the fibonacci sequence showing that the program works correctly
+As you can see the simulation takes 242 clock cycles. You can analyze the signal values ​​in the Wave window and add other signals by yourself. To inspect the contents of the data memory expand the signal _/CORE_tb/data_mem/Ram_Array_  and you should see the first 10 numbers of the fibonacci sequence showing that the program works correctly, you can try to optimize the assembly code to reduce the clock cycles.
 
 ![res](https://user-images.githubusercontent.com/47645091/185767417-6a60afa0-55a6-417a-94f7-00d33f39f447.png)
 
