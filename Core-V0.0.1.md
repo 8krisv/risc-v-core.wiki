@@ -112,8 +112,7 @@ During the valid/ready handshake, for a transfer data to happen, the two compone
 Finally, the signal _Data Memory Byteenable_ enables one or more specific byte lanes during a transfer, each bit in byteenable correspond to a byte in the signal _Data Memory Read Data_ or _Data Memory Write Data_, since these signals have an interface of 4-bytes width is only needed 4 bits for the _Data Memory Byteenable_ signal. E.g, if the core want to load a byte from the memory adress 0X00000004, then _Data Memory Byteenable_= 4'b0001 allowing only the least significant byte to be read. 
 
 # Datapath
-
-![datapath_core](https://user-images.githubusercontent.com/47645091/184934422-5250cdb5-9a9a-488c-8c3c-b5bc1f06dc51.png)
+![datapath_core](https://user-images.githubusercontent.com/47645091/185996672-4675f68f-fc23-47e0-b74e-55421692475d.png)
 > Core v0.0.1 Datapath
 
 
