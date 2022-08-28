@@ -164,9 +164,6 @@ The Alu Control Unit tells the ALU what operations to perform, one of its input 
 ## Load-Store Unit (LSU)
 The main purpose of the LSU unit is to control Byteenable signal according to whether 1 byte, 2 bytes or 4 bytes are to be read or store from data memory. And to perform sign-extension for cases of load/store operations less than 4 bytes, unless the programmer does not want to extend the sign (lbu,lhu).
 
-## Load-Store Unit (LSU)
-The main purpose of the LSU unit is to control Byteenable signal according to whether 1 byte, 2 bytes or 4 bytes are to be read or store from data memory. And to perform sign-extension for cases of load/store operations less than 4 bytes, unless the programmer does not want to extend the sign (lbu,lhu).
-
 ##  Branch Unit (BRU)
 The branch unit is responsible for executing all branch operations. This module is enabled by the Decoder when a branch operation is codified and it contain the logic to determinate wheter a branch condition is satisfied to modify the current Program Counter and jump the program execution flow to adress PC + {immm,1'b0} in instruction memory.
 
