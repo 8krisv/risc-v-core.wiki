@@ -256,5 +256,11 @@ As you can see the simulation takes 242 clock cycles. You can analyze the signal
 
 ![res](https://user-images.githubusercontent.com/47645091/185767417-6a60afa0-55a6-417a-94f7-00d33f39f447.png)
 
+# References
 
+
+* Patterson,D.,Hennessy,J.(2018).Computer Organization and Design the Hardware/Software
+Interface Risc-V Edition. United States:Elsevier.
+* Patterson, D. and Waterman, A., (2017).The RISC-V Reader: An Open Architecture Atlas. 1st ed. Strawberry Canyon LLC.
+* Waterman, A. and Asanović, K., (2017). The RISC-V Instruction Set Manual Volume I: User-Level ISA. 2nd ed. [pdf] CS Division, EECS Department, University of California, Berkeley. Available at: <https://riscv.org/wp-content/uploads/2017/05/riscv-spec-v2.2.pdf>.
  
