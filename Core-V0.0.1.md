@@ -256,7 +256,7 @@ As you can see the simulation takes 242 clock cycles. You can analyze the signal
 
 ![res](https://user-images.githubusercontent.com/47645091/185767417-6a60afa0-55a6-417a-94f7-00d33f39f447.png)
 
-# References
+# Bibliography
 
 
 * Patterson,D.,Hennessy,J.(2018).Computer Organization and Design the Hardware/Software
